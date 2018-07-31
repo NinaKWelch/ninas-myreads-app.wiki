@@ -49,9 +49,49 @@ import './App.css'
 import ListBooks from './ListBooks'
 ```
 
-## 3. Rendering the page URL
+## 3. Create SearchBooks Component
 
-Open command line terminal and install React Router with `npm install react-router-dom`. Once it has been installed, import the components `Route` and `Link` to `App,js`.
+Create a new file called `SearchBooks.js` and place it within the `src` folder and add the basic component code.
+
+```
+import React from 'react'
+
+class SearchBooks extends React.Component {
+  render() {
+    return (
+    )
+  }
+}
+
+export default SearchBooks
+```
+
+Open `app.js` and copy `<div className="search-books">` and everything inside of it and paste it inside the component in `SearchBooks.js` file. 
+
+Once you've done this, remove this content form `App.js` and replace it with `<SearchBooks/>` and import it.
+
+```
+import SearchBooks from './SearchBooks';
+```
+
+## 4. Rendering the page URL
+
+
+The app has two pages; main and search. Each page should have an unique URL. We can create the URLs with `Route` component.
+
+Open command line terminal and install React Router with `npm install react-router-dom`. 
+
+Once it has been installed, import and render the BrowserRouter into `index.js`.
+
+```
+...
+import './index.css'
+import {BrowserRouter} from 'react-router-dom'
+
+ReactDOM.render(<BrowserRouter><App /><BrowserRouter/>, document.getElementById('root'))
+```
+
+Next, import the components `Route` and `Link` to `App,js`.
 
 ```
 ...
@@ -59,14 +99,30 @@ import ListBooks from './ListBooks';
 import {Route, Link} from 'react-router-dom'
 ```
 
-The app has two pages: main and search and we'd like to display an unique URL for each page. We can do this by adding with `Route` component.
+Now you are ready to wrap the page contents inside the `Route` component.
 
 ```
-<Route exact path="/search" render={() => ( ... )}/>
-<Route exact path="/" render={() => ( ... )}/>
+class BooksApp extends React.Component {
+
+  render() {
+    return (
+      <div className="app">
+        <Route exact path="/search" render={() => (
+          <SearchBooks/>
+        )}/>
+
+        <Route exact path="/" render={() => (
+          <ListBooks/>
+        )}/>
+      </div>
+    )
+  }
+}
+
+export default BooksApp
 ```
 
-The content of
+Once this is done, the `state` object and `{this.state.showSearchPage ? ( ... )}` can be removed
 
 ***
 

@@ -6,10 +6,9 @@ Open command line terminal and go to the project root directory.
 
 ## 2. Create BookList Component
 
-* Create a new `components` folder within the `scr` folder.
-* Create a new file called `BookList.js` and place it within the `components` folder.
+Create a new file called `ListBooks.js` and place it within the `src` folder.
 
-Open `app.js` and copy `<div className="list-books">` and everything inside of it and paste it in the `BookList.js` file. Once you've done this, remove this content form `App.js`.
+Open `app.js` and copy `<div className="list-books">` and everything inside of it and paste it in the `ListBooks.js` file. Once you've done this, remove this content form `App.js`.
 
 ```
 return (
@@ -19,24 +18,26 @@ return (
                 </div>
             </div>
         ) : (
-            <BookList/>
+            <ListBooks/>
         )}
     </div>
 )
 ```
 
-In `BookList.js` file, add the required React component code and place the code you copied earlier inside of it
+In `ListBooks.js` file, add the required React component code and place the code you copied earlier inside of it
 
 ```
-import React form 'react'
+import React from 'react'
 
-class BookList extends React.component{
+class ListBooks extends React.Component {
   render() {
     return (
-      // place all the code here
+      
     )
   }
-} 
+}
+
+export default ListBooks
 ```
 
 Now that he component has been created, you need to import it to `App.js` where it is used.
@@ -45,10 +46,27 @@ Now that he component has been created, you need to import it to `App.js` where 
 import React from 'react'
 // import * as BooksAPI from './BooksAPI'
 import './App.css'
-import './components/BookList.js'
+import ListBooks from './ListBooks'
 ```
 
+## 3. Rendering the page URL
 
+Open command line terminal and install React Router with `npm install react-router-dom`. Once it has been installed, import the components `Route` and `Link` to `App,js`.
+
+```
+...
+import ListBooks from './ListBooks';
+import {Route, Link} from 'react-router-dom'
+```
+
+The app has two pages: main and search and we'd like to display an unique URL for each page. We can do this by adding with `Route` component.
+
+```
+<Route exact path="/search" render={() => ( ... )}/>
+<Route exact path="/" render={() => ( ... )}/>
+```
+
+The content of
 
 ***
 

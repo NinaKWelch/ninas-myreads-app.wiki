@@ -68,14 +68,22 @@ export default SearchBooks
 
 Open `app.js` and copy `<div className="search-books">` and everything inside of it and paste it inside the component in `SearchBooks.js` file. 
 
-Once you've done this, remove this content form `App.js` and replace it with `<SearchBooks/>` and import it.
+Once you've done this, remove the same content form `App.js` and replace it with `<SearchBooks/>`.
+
+```
+<div className="app">
+    {this.state.showSearchPage ? (
+        <SearchBooks/>     
+    ) : (
+```
+
+Then import the component to `App.js`.
 
 ```
 import SearchBooks from './SearchBooks';
 ```
 
-## 4. Rendering the page URL
-
+## 4. Create Page URL
 
 The app has two pages; main and search. Each page should have an unique URL. We can create the URLs with `Route` component.
 
@@ -91,15 +99,20 @@ import {BrowserRouter} from 'react-router-dom'
 ReactDOM.render(<BrowserRouter><App /><BrowserRouter/>, document.getElementById('root'))
 ```
 
-Next, import the components `Route` and `Link` to `App,js`.
+Next, import `Route` component to `App,js`.
 
 ```
 ...
-import ListBooks from './ListBooks';
 import {Route, Link} from 'react-router-dom'
 ```
 
-Now you are ready to wrap the page contents inside the `Route` component.
+The `Route component will replace the `state` object, so we can remove it and this part of the code: 
+
+```
+{this.state.showSearchPage ? ( ... )}
+```
+
+Now you are ready to wrap the page contents inside the `Route` component. You're code should look like this:
 
 ```
 class BooksApp extends React.Component {
@@ -122,7 +135,26 @@ class BooksApp extends React.Component {
 export default BooksApp
 ```
 
-Once this is done, the `state` object and `{this.state.showSearchPage ? ( ... )}` can be removed
+Now we have to add the links. 
+
+Import `Link` component to `ListBooks.js` and `SearchBooks.js`
+
+```
+import {Link} from 'react-router-dom'
+```
+
+Next, open `ListBooks.js` and remove `<a onClick={() => this.setState({ showSearchPage: true })}>Add a book</a>` and replace it with:
+
+```
+<Link to="search">Add A Book</Link>
+```
+
+Then, open `SearchBooks.js` and remove `<a className="close-search" onClick={() => this.setState({ showSearchPage: false })}>Close</a>` and replace it with:
+
+```
+<Link classname="close-search" to="/">Close</Link>
+```
+
 
 ***
 

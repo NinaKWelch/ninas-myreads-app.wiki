@@ -106,13 +106,7 @@ Next, import `Route` component to `App,js`.
 import {Route, Link} from 'react-router-dom'
 ```
 
-The `Route component will replace the `state` object, so we can remove it and this part of the code: 
-
-```
-{this.state.showSearchPage ? ( ... )}
-```
-
-Now you are ready to wrap the page contents inside the `Route` component. You're code should look like this:
+At this point, we can remove `{this.state.showSearchPage ? ( ... )}` snippet from the code and replace it with the `Route` component. You're code should look like this:
 
 ```
 class BooksApp extends React.Component {
@@ -135,9 +129,9 @@ class BooksApp extends React.Component {
 export default BooksApp
 ```
 
-Now we have to add the links. 
+Finally, let's add the links. 
 
-Import `Link` component to `ListBooks.js` and `SearchBooks.js`
+First, import `Link` component to `ListBooks.js` and `SearchBooks.js`
 
 ```
 import {Link} from 'react-router-dom'
@@ -152,9 +146,65 @@ Next, open `ListBooks.js` and remove `<a onClick={() => this.setState({ showSear
 Then, open `SearchBooks.js` and remove `<a className="close-search" onClick={() => this.setState({ showSearchPage: false })}>Close</a>` and replace it with:
 
 ```
-<Link classname="close-search" to="/">Close</Link>
+<Link className="close-search" to="/">Close</Link>
 ```
 
+Now, when you open the app, you can see the search page has it's own URL.
+
+## 5. Create Book Component
+
+Again, create a new file named `Book.js` and add it to `src` folder. 
+
+Include the basic component code
+
+```
+import React from 'react'
+
+class Book extends React.Component {
+
+  	render() {
+	    return (
+	    	
+		}
+	}
+}
+
+export default Book
+``
+
+Next, open `ListBooks.js` and copy one of the booklist items between `<li></li>' tags and pasts it inside the return statement.
+
+The div with `book-cover` class has a style, which we can separate and make it's own object.
+
+```
+render() {
+    const style = {
+    };
+    ...
+}
+
+In order to make the `Book` component reusable, we'll have to change the background image form individual image to something that we fetch form the database.
+
+
+
+Going back to the `ListBooks.js`, we can now import the `Book` component and clear all the redundant code.
+
+
+
+
+
+## 6. Search input
+
+Now that we have the URLs woking, we can clear the contents of the `state` object in `App.js` and give it some properties.
+
+```
+  state = {
+    books: [],
+    query: '',
+    showingBooks: []
+  }
+
+```
 
 ***
 

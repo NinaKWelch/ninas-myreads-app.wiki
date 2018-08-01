@@ -114,11 +114,132 @@ export default BooksApp
 ```
 Now we are back to two separate pages with each of the links working.
 
-## 4. Search
+Lastly, let's add the content to the book component. The contents within `<li><div className="book">...</div></li>` in `ListBooks` is unique to each book, but the elements are the same.
+
+Copy one of these sections and paste is inside the `Book` component. Then clear the 'shelves' by removing all book links and replacing them with `<Book/>` JSX tag in `ListBooks`. Then import the `Book` component.
+
+```
+import Book from './Book'
+
+class ListBooks extends React.Component {
+
+  render() {
+    return (
+      <div className="list-books">
+        <div className="list-books-title">
+          <h1>MyReads</h1>
+        </div>
+        <div className="list-books-content">
+          <div>
+            <div className="bookshelf">
+              <h2 className="bookshelf-title">Currently Reading</h2>
+              <div className="bookshelf-books">
+                <ol className="books-grid">
+                  <Book/>
+                </ol>
+              </div>
+            </div>
+            <div className="bookshelf">
+              <h2 className="bookshelf-title">Want to Read</h2>
+              <div className="bookshelf-books">
+                <ol className="books-grid">
+                  <Book/>
+                </ol>
+              </div>
+            </div>
+            <div className="bookshelf">
+              <h2 className="bookshelf-title">Read</h2>
+              <div className="bookshelf-books">
+                <ol className="books-grid">
+                  <Book/>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="open-search">
+          <Link to="search">Add a book</Link>
+        </div>
+      </div>
+    )
+  }
+}
+```
+
+To make the Book component applicable for all books, let's first separate the style values from `book-cover` and replace it with `style={style}` prop. Let's also clear the unique content and replace it with something generic.
+
+```
+class Book extends React.Component {
+
+  	render() {
+  		const style = {
+			width: 128,
+			height: 193,
+			backgroundImage: ''
+  		}
+
+    	return (
+			<li>
+	        	<div className="book">
+	          		<div className="book-top">
+	            		<div className="book-cover" style={style}></div>
+            			<div className="book-shelf-changer">
+              			<select>
+                			<option value="move" disabled>Move to...</option>
+                			<option value="currentlyReading">Currently Reading</option>
+                			<option value="wantToRead">Want to Read</option>
+                			<option value="read">Read</option>
+                			<option value="none">None</option>
+              			</select>
+	            		</div>
+	          		</div>
+	          		<div className="book-title">Title</div>
+	          		<div className="book-authors">Author</div>
+	        	</div>
+	     	</li>
+    	)
+  	}
+}
+```
+
+If you look in the browser, there will be three books without any images or unique content.
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1533146907/myreader_1_lbt7ql.png)
+***
+
+## 5. Book
+
+To make the books render their unique content, we need to add some javaScript.
+
+
+
+
+
+## 5. Search Input
 
 The search terms are limited to those found in `SEARCH_TERMS.md`. However, the BooksAPI.search method DOES search by title or author.
 
+Reach handles inputs by **Controlled Components**. and we can apply this method to our search input. First we need to define the `state` for the input and then give it a value.
 
+```
+class SearchBooks extends React.Component {
+    state = {
+        query: '';
+    }
+}
+```
+
+Currently the input only has placeholder text: `<input type="text" placeholder="Search by title or author"/>`
+
+Lets give it a value and onChange state
+
+```
+<input type="text" 
+    placeholder="Search by title or author" 
+    value={this.state.value} 
+    onChange={this.handleChange} />
+```
 
 To see the books, we need to import the `BooksAPI` component into `SearchBooks`.
 
@@ -153,6 +274,11 @@ componentDidMount() {
     })
 }
 ```
+
+
+
+
+
 
 **** 
 

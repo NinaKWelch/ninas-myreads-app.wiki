@@ -171,34 +171,34 @@ To make the Book component applicable for all books, let's first separate the st
 ```
 class Book extends React.Component {
 
-  	render() {
-  		const style = {
-			width: 128,
-			height: 193,
-			backgroundImage: ''
-  		}
+    render() {
+        const style = {
+	    width: 128,
+	    height: 193,
+	    backgroundImage: ''
+  	}
 
     	return (
-			<li>
-	        	<div className="book">
-	          		<div className="book-top">
-	            		<div className="book-cover" style={style}></div>
-            			<div className="book-shelf-changer">
-              			<select>
-                			<option value="move" disabled>Move to...</option>
-                			<option value="currentlyReading">Currently Reading</option>
-                			<option value="wantToRead">Want to Read</option>
-                			<option value="read">Read</option>
-                			<option value="none">None</option>
-              			</select>
-	            		</div>
-	          		</div>
-	          		<div className="book-title">Title</div>
-	          		<div className="book-authors">Author</div>
-	        	</div>
-	     	</li>
+        <li>
+	    <div className="book">
+	        <div className="book-top">
+	            <div className="book-cover" style={style}></div>
+            	    <div className="book-shelf-changer">
+              		<select>
+                	    <option value="move" disabled>Move to...</option>
+                	    <option value="currentlyReading">Currently Reading</option>
+                	    <option value="wantToRead">Want to Read</option>
+                	    <option value="read">Read</option>
+                	    <option value="none">None</option>
+              		</select>
+	            </div>
+	        </div>
+	        <div className="book-title">Title</div>
+	        <div className="book-authors">Author</div>
+	    </div>
+        </li>
     	)
-  	}
+    }
 }
 ```
 
@@ -208,13 +208,63 @@ If you look in the browser, there will be three books without any images or uniq
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1533146907/myreader_1_lbt7ql.png)
 ***
 
-## 5. Book
+## 5. Rendering Books
 
-To make the books render their unique content, we need to add some javaScript.
+To display the books, we need an array for the books. Let's add it to the `App.js`.
 
+```
+class BooksApp extends React.Component {
+    let books = []
+}
+```
 
+Now we can go back to `ListBooks` component and map through the `books` array. At this point the array is empty so books have not been defined, so nothing will be rendered. 
 
+Each child should have an unique `key` prop and for the `book` it will be it's id. 
 
+```
+<ol className="books-grid">
+    {this.props.books.map((book) => (
+        <li key={book.id}><Book/></li>
+    ))}
+</ol>
+```
+
+Back at the `Book` component, let's add the props for each peace of unique content. 
+
+```
+class Book extends React.Component {
+
+    render() {
+        const style = {
+	    width: 128,
+	    height: 193,
+	    backgroundImage: 'url(${this.props.book.imageURL})'
+  	}
+
+    	return (
+	    <li>
+	        <div className="book">
+	            <div className="book-top">
+	                <div className="book-cover" style={style}></div>
+            		<div className="book-shelf-changer">
+              		    <select>
+                	        <option value="move" disabled>Move to...</option>
+                		<option value="currentlyReading">Currently Reading</option>
+                		<option value="wantToRead">Want to Read</option>
+                		<option value="read">Read</option>
+                		<option value="none">None</option>
+              		    </select>
+	            	</div>
+	          	</div>
+	          	<div className="book-title">{this.props.book.title}</div>
+	          	<div className="book-authors">{this.props.book.author}</div>
+	          </div>
+	    </li>
+    	)
+    }
+}
+```
 
 ## 5. Search Input
 

@@ -54,7 +54,7 @@ On home page, replace `<a onClick={() => this.setState({ showSearchPage: true })
 
 At this point, everything is showing on the same page, but if you click on the + icon or search arrow you should see a change in the URL.
 
-## 3. Adding Componnents
+## 3. Adding Components
 
 At the outset, we can create three component files inside the `src` folder:
 * ListBooks.js
@@ -85,9 +85,74 @@ import { Link } from `react-router-dom`
 
 Now we can copy the page content inside the each `Route` tag in `App.js` and paste it inside the `return` statement of `ListBooks` and `SearchBooks` components.
 
+Once this is done, we have to import the two components back to `App.js`, render them with JSX code and tidy up the `Route` tags.
+
+```
+import React from 'react'
+// import * as BooksAPI from './BooksAPI'
+import './App.css'
+import { Route } from 'react-router-dom'
+import SearchBooks from './SearchBooks'
+import ListBooks from './ListBooks'
+
+
+class BooksApp extends React.Component {
+  state = {
+  }
+
+  render() {
+    return (
+      <div className="app">
+        <Route exact path="/search" render={() => <SearchBooks/>}/>
+        <Route exact path="/" render={() => <ListBooks/>}/>
+      </div>
+    )
+  }
+}
+
+export default BooksApp
+```
+Now we are back to two separate pages with each of the links working.
+
+## 4. Search
+
+The search terms are limited to those found in `SEARCH_TERMS.md`. However, the BooksAPI.search method DOES search by title or author.
 
 
 
+To see the books, we need to import the `BooksAPI` component into `SearchBooks`.
+
+```
+import * as BooksAPI from './BooksAPI';
+```
+
+The `search` function in the `BooksAPI` has a `query` variable we can use to perform the search. We also need to access the array of available books and display an array of books that correspond to the search results.
+
+Let's add a `state` prop to `SearchBooks` component with these values:
+
+```
+class SearchBooks extends React.Component {
+    state = {
+	query: '',
+        books: [],
+        foundBooks: []
+    }
+    ...
+}
+```
+
+The `query` is the current search term so we can define it as `const {query} = this.state` and place it inside the `render` function.
+
+Next, lets get the list of books from the `BooksAPI` 
+
+```
+// Get all the books before loading the components
+componentDidMount() {
+    booksAPI.getAll().then((books) => {
+        this.setState({books})
+    })
+}
+```
 
 **** 
 

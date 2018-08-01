@@ -4,7 +4,7 @@ Open command line terminal and go to the project root directory.
 * Run `npm install` to install all project dependencies
 * Run `npm start` to start the development server
 
-## 2. Create BookList Component
+## 2. Create ListBooks Component
 
 Create a new file called `ListBooks.js` and place it within the `src` folder.
 

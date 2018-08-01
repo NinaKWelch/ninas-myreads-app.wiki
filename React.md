@@ -128,6 +128,16 @@ Don’t be afraid to split components into smaller components. A good rule of th
 
 Whether you declare a component as a function or a class, it must never modify its own props. **All React components must act like pure functions with respect to their props.**
 
+## Forms
+
+An input form element whose value is controlled by React is called a “controlled component”. For example, a mutable state of `<input>` is typically kept in the `state` property of components, and only updated with `setState()`.
+
+Since the `value` attribute is set on our **form element**, the displayed value will always be `this.state.value`, making the React state the source of truth. Since `handleChange` runs on every keystroke to update the React state, the displayed value will update as the user types.
+
+
+
+***
+
 
 Links
 

@@ -252,7 +252,38 @@ At this point we can see all three books on each shelf.
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_500/v1533208140/myreads_2_weiizl.png)
 ***
 
-## 6. Selecting a book shelf
+## 6. Connecting to API
+
+To display real books, we need to fetch them form `BooksAPI` constructor. 
+
+First, let's import the API and empty the `books` array.
+
+```
+import * as BooksAPI from './BooksAPI'
+
+class ListBooks extends React.Component {
+    state = {
+        books: []
+    }
+}
+```
+
+Next, we need to use fetch the books with `getAll` function and add them to the to `books` state.
+
+```
+//lifecycle event for API requests
+componentDidMount() {
+    BooksAPI.getAll().then((books) => {
+        this.setState({ books })
+    })
+}
+```
+
+Now the books are rendering without images, titles or authors. Let's open the `Book` component and change the prop names.
+
+
+
+## 7. Selecting a book shelf
 
 The books will be placed on our chosen shelf, so we have to set a state for the books that corresponds to what we have selected.
 
@@ -264,7 +295,7 @@ Currently, when we select a value form selection option it will change, but the 
 
 We need to change this, so that the book will move to the selected shelf.
 
-Lets's first add a state for a shelf and a method for `setState` that will change the shelf based on our choice. The default shelf will be option value `none`
+Lets's start by adding a state for a shelf and a method for `setState` that will change the shelf based on our choice. The default shelf value will be `none`.
 
 ```
 class Book extends React.Component {
@@ -284,7 +315,14 @@ Next, lets add the `changeShelf` function to the `select` element and set its's 
 <select onChange={this.changeShelf} value={this.state.shelf}>
 ```
 
+Now we have to move the books to the selected shelf: "currentlyReadind", "wantToRead" and "Read". 
 
+We can do this by filtering the books and mapping them into a new array. 
+
+```
+{this.state.books.filter((book) => (book.shelf === 'currentlyReading')).map((book) => (
+    <Book key={book.id} book={book}/>
+))}
 
 
 

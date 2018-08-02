@@ -222,9 +222,7 @@ Now we can map through the `books` array. Each book should have an unique `key` 
 
 ```
 <ol className="books-grid">
-    {this.state.books.map((book) => (
-        <Book key={book.id} book={book}/>
-    ))}
+    {this.state.books.map(book => <Book key={book.id} book={book}/>)}
 </ol>
 ```
 
@@ -286,7 +284,7 @@ Now the books are rendering without images, titles or authors. Let's open the `B
 <div className="book-authors">{this.props.book.authors}</div>
 ```
 
-TODO: connect image
+**TODO: connect image**
 
 ## 7. Selecting a book shelf
 
@@ -320,13 +318,14 @@ Next, lets call the `changeShelf` method by passing it into the `onChange` attri
 <select onChange={this.changeShelf} value={this.state.shelf}>
 ```
 
-TODO: update the shelves on change
+**TODO: update the shelves on change**
 
 ## 8. Search Input
 
-The search terms are limited to those found in `SEARCH_TERMS.md`. However, the BooksAPI.search method DOES search by title or author.
 
-The search method signature is `search(query)`. The query is a string (the search term) and it will have different states depending on what we type so let's open `SearchBooks` component, and add a `state` property with a `query` property with an empty string.
+The search method signature is `search(query)`. The `query` is a string (the search term) and it will have different states depending on what we type.
+
+Let's open `SearchBooks` component, and add a `state` method with a `query` property (empty string).
 
 ```
 class SearchBooks extends React.Component {
@@ -336,7 +335,7 @@ class SearchBooks extends React.Component {
 }
 ```
 
-Currently the input only has a type and placeholder property. Let's add a value property that points to the current `query` and an `onChange` function that will handle the change.
+Currently the input only has a type and placeholder property. Let's add a value property that points to the current `query` and an `onChange` function that will handle the changed state.
 
 ```
 <input 
@@ -347,13 +346,13 @@ Currently the input only has a type and placeholder property. Let's add a value 
 />
 ```
 
-Now, we need to create the the method that updates the query. The `trim` is for no trailing white spaces.
+Now, we need to create the the method that updates the query. (The `trim` is for no-trailing-spaces.)
 
 ```
 updateQuery = (query) => {
     this.setState({ query: query.trim() })
 }
-``
+```
 
 Once this is done, we can pass it to the `onChange` function
 
@@ -370,7 +369,75 @@ The logic here is the following:
 4. Because its state has changed, the ListContacts component re-renders.
 ***
 
+Currently there are no books at all on the search page, so to add them: 
+* import the BooksAPI
+* import the `Book` component
+* add a `books` method to the `state`
+* add a lifecycle event to fetch the books
+* map through the books array to display them
 
+```
+import React from 'react'
+import { Link } from 'react-router-dom'
+import * as BooksAPI from './BooksAPI';
+import Book from './Book';
+
+
+class SearchBooks extends React.Component {
+  state = {
+    query: '',
+    books: []
+  }
+
+  //lifecycle event for API requests
+  componentDidMount() {
+    BooksAPI.getAll().then((books) => {
+      this.setState({books})
+    })
+  }
+
+  //update the query on change
+  updateQuery = (query) => {
+  	this.setState({ query: query.trim() })
+  }
+
+	render() {
+	    return (
+		    <div className="search-books">
+		        <div className="search-books-bar">
+		            <Link className="close-search" to="/">Close</Link>
+		            <div className="search-books-input-wrapper">
+		               <input
+		               	    type="text"
+		                    placeholder="Search by title or author"
+							value={this.state.query}
+							onChange={(event) => this.updateQuery(event.target.value)}
+		                />
+		            </div>
+		        </div>
+		        <div className="search-books-results">
+		            <ol className="books-grid">
+						{this.state.books.map(book =>
+                    		<Book key={book.id} book={book}/>
+                  		)}
+		            </ol>
+		        </div>
+		    </div>
+	    )
+	}
+}
+
+export default SearchBooks
+```
+
+Now we can see some books on the search page (no images yet).
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_400/v1533247689/myreads_4_mmlde7.png)
+***
+
+
+**The search terms are limited to those found in `SEARCH_TERMS.md`. However, the BooksAPI.search method DOES search by title or author.**
 
 
 To see the books, we need to import the `BooksAPI` component into `SearchBooks`.

@@ -218,21 +218,36 @@ class BooksApp extends React.Component {
 }
 ```
 
-Now we can map through the `books` array. Each book should have an unique `key` prop and for the `book` it will be it's id.
+Now we can map through the `books` array. Each book should have an unique `key` prop, and for the books it will be the book's id. The books themselves don't change their state so they can be passed as props.
 
 ```
 <ol className="books-grid">
     {this.state.books.map((book) => (
-        <Book key={book.id}/>
+        <Book key={book.id} book={book}/>
     ))}
 </ol>
 ```
 
-At this point we can see three non specific books in each shelf
+To render each book, we need to go back to `Book` component and add the prop value for books.
+
+```
+class Book extends React.Component {
+    render() {
+        const book = this.props;
+    }
+}
+```
+
+At this point we can see all three books on each shelf.
 
 ***
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_400/v1533204809/myreads_2_sb0w5c.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_500/v1533208140/myreads_2_weiizl.png)
 ***
+
+
+
+
+
 
 
 Back at the `Book` component, let's add the props for each peace of unique content. let's first separate the style values from `book-cover` and replace it with `style={style}` prop.

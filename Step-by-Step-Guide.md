@@ -228,14 +228,22 @@ Now we can map through the `books` array. Each book should have an unique `key` 
 </ol>
 ```
 
-To render each book, we need to go back to `Book` component and add the prop value for books.
+To render each book, we need to go back to `Book` component and add the prop value for `book`. 
 
 ```
 class Book extends React.Component {
     render() {
-        const book = this.props;
+        const book = '';
+    
     }
 }
+```
+
+let's also add the books title and author.
+
+```
+<div className="book-title">{this.props.book.name}</div>
+<div className="book-authors">{this.props.book.author}</div>
 ```
 
 At this point we can see all three books on each shelf.
@@ -244,48 +252,47 @@ At this point we can see all three books on each shelf.
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_500/v1533208140/myreads_2_weiizl.png)
 ***
 
+## 6. Selecting a book shelf
 
+The books will be placed on our chosen shelf, so we have to set a state for the books that corresponds to what we have selected.
 
+Currently, when we select a value form selection option it will change, but the book stays on the same shelf.
 
+***
+![](http://res.cloudinary.com/ninaw/image/upload/v1533214590/myreads_3_mgkkvl.png)
+***
 
+We need to change this, so that the book will move to the selected shelf.
 
-
-Back at the `Book` component, let's add the props for each peace of unique content. let's first separate the style values from `book-cover` and replace it with `style={style}` prop.
+Lets's first add a state for a shelf and a method for `setState` that will change the shelf based on our choice. The default shelf will be option value `none`
 
 ```
 class Book extends React.Component {
-
-    render() {
-        const style = {
-	    width: 128,
-	    height: 193,
-	    backgroundImage: 'url(${this.props.book.imageURL})'
-  	}
-
-    	return (
-	    <li>
-	        <div className="book">
-	            <div className="book-top">
-	                <div className="book-cover" style={style}></div>
-            		<div className="book-shelf-changer">
-              		    <select>
-                	        <option value="move" disabled>Move to...</option>
-                		<option value="currentlyReading">Currently Reading</option>
-                		<option value="wantToRead">Want to Read</option>
-                		<option value="read">Read</option>
-                		<option value="none">None</option>
-              		    </select>
-	            	</div>
-	          	</div>
-	          	<div className="book-title">{this.props.book.title}</div>
-	          	<div className="book-authors">{this.props.book.author}</div>
-	          </div>
-	    </li>
-    	)
+    state = {
+        shelf: 'none'
+    }
+    
+    changeShelf(event) {
+        this.setState({shelf: event.target.value})
     }
 }
 ```
 
+Next, lets add the `changeShelf` function to the `select` element and set its's value to the `shelf` state.
+
+```
+<select onChange={this.changeShelf} value={this.state.shelf}>
+```
+
+
+
+
+
+
+
+****
+
+OLD******
 ## 5. Search Input
 
 The search terms are limited to those found in `SEARCH_TERMS.md`. However, the BooksAPI.search method DOES search by title or author.

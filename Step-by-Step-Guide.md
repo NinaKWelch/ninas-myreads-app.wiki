@@ -281,7 +281,12 @@ componentDidMount() {
 
 Now the books are rendering without images, titles or authors. Let's open the `Book` component and change the prop names.
 
+```
+<div className="book-title">{this.props.book.title}</div>
+<div className="book-authors">{this.props.book.authors}</div>
+```
 
+TODO: connect image
 
 ## 7. Selecting a book shelf
 
@@ -309,33 +314,19 @@ class Book extends React.Component {
 }
 ```
 
-Next, lets add the `changeShelf` function to the `select` element and set its's value to the `shelf` state.
+Next, lets call the `changeShelf` method by passing it into the `onChange` attribute and setting a value attribute to the `shelf` state.
 
 ```
 <select onChange={this.changeShelf} value={this.state.shelf}>
 ```
 
-Now we have to move the books to the selected shelf: "currentlyReadind", "wantToRead" and "Read". 
+TODO: update the shelves on change
 
-We can do this by filtering the books and mapping them into a new array. 
-
-```
-{this.state.books.filter((book) => (book.shelf === 'currentlyReading')).map((book) => (
-    <Book key={book.id} book={book}/>
-))}
-
-
-
-
-
-****
-
-OLD******
-## 5. Search Input
+## 8. Search Input
 
 The search terms are limited to those found in `SEARCH_TERMS.md`. However, the BooksAPI.search method DOES search by title or author.
 
-Reach handles inputs by **Controlled Components**. and we can apply this method to our search input. First we need to define the `state` for the input and then give it a value.
+The search method signature is `search(query)`. The query is a string (the search term) and it will have different states depending on what we type so let's open `SearchBooks` component, and add a `state` property with a `query` property with an empty string.
 
 ```
 class SearchBooks extends React.Component {
@@ -345,16 +336,42 @@ class SearchBooks extends React.Component {
 }
 ```
 
-Currently the input only has placeholder text: `<input type="text" placeholder="Search by title or author"/>`
-
-Lets give it a value and onChange state
+Currently the input only has a type and placeholder property. Let's add a value property that points to the current `query` and an `onChange` function that will handle the change.
 
 ```
-<input type="text" 
+<input 
+    type="text"
     placeholder="Search by title or author" 
-    value={this.state.value} 
-    onChange={this.handleChange} />
+    value={this.state.query}
+    onChange={}
+/>
 ```
+
+Now, we need to create the the method that updates the query. The `trim` is for no trailing white spaces.
+
+```
+updateQuery = (query) => {
+    this.setState({ query: query.trim() })
+}
+``
+
+Once this is done, we can pass it to the `onChange` function
+
+```
+onChange={(event) => this.updateQuery(event.target.value)}
+```
+
+***
+The logic here is the following:
+
+1. The user enters text into the input field.
+2, An event listener invokes the updateQuery() function on every onChange event.
+3. updateQuery() then calls setState(), merging in the new state to update the component's internal state.
+4. Because its state has changed, the ListContacts component re-renders.
+***
+
+
+
 
 To see the books, we need to import the `BooksAPI` component into `SearchBooks`.
 

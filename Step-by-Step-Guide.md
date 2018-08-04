@@ -308,12 +308,14 @@ Now, let's go back to `App.js` and think, how the books should be filtered and m
 <h2 className="bookshelf-title">Currently Reading</h2>
   <div className="bookshelf-books">
     <ol className="books-grid">
-      {books.filter((book) => (this.state.shelf === 'currentlyReading')).map((book) => (
-        <Book key={book.id} book={book} onChangeShelf={this.updateBookShelf}/>
-      ))}
+      {books.filter(book => book.shelf === 'currentlyReading').map(book => (<Book key={book.id} book={book}/>))}
     </ol>
   </div>
+</div>
 ```
+
+When I do this, books get sorted on different shelves, but they don't relate to the selected shelves. instead the values seem to come from the API. We need to clear these and show books based on our selection.
+
 
 
 

@@ -272,288 +272,48 @@ Now we can type something in the search field and find books by title or author.
 
 ## 5. Sorting Books on Shelves
 
+Each book has a select options, so we can deside which shelf we want to place the book (if any).
 
-
-OLD
-****
-
-
-
-## 3. Book Component
-
-The most repetitive part of the code are the books, so they should have their own component.
-
-
-
-
-
-At the outset, we can create three component files inside the `src` folder:
-* ListBooks.js
-* SearchBooks.js
-* Book.js
-
-On each of these, add the required component code. For example, for `ListBooks` it would be:
-
-```
-import React from 'react'
-
-class ListBooks extends React.Component {
-  render() {
-    return (
-      
-    )
-  }
-}
-
-export default ListBooks
-```
-
-`ListBooks` and `SearchBooks` are our pages. Both of them have a link, so we need to import the router `Link` component to both of them and remove the `Link` reference form the `App.js` import statement.
-
-```
-import { Link } from `react-router-dom`
-```
-
-Now we can copy the page content inside the each `Route` tag in `App.js` and paste it inside the `return` statement of `ListBooks` and `SearchBooks` components.
-
-Once this is done, let's import the two components back to `App.js`, render them with JSX code and tidy up the `Route` tags.
-
-```
-import React from 'react'
-// import * as BooksAPI from './BooksAPI'
-import './App.css'
-import { Route } from 'react-router-dom'
-import SearchBooks from './SearchBooks'
-import ListBooks from './ListBooks'
-
-
-class BooksApp extends React.Component {
-
-  render() {
-    return (
-      <div className="app">
-        <Route exact path="/search" render={() => <SearchBooks/>}/>
-        <Route exact path="/" render={() => <ListBooks/>}/>
-      </div>
-    )
-  }
-}
-
-export default BooksApp
-```
-
-Now we are back to two separate pages with each of the links working.
-
-Lastly, let's add the content to the book component. The contents within `<li><div className="book">...</div></li>` in `ListBooks` are unique to each book, but their elements are the same.
-
-Copy one of these sections and paste is inside the `Book` component. Then go back to `ListBooks`, import the `Book` component and clear all the books and replace the code with `<Book/>` JSX tag.
-
-```
-import Book from './Book'
-
-class ListBooks extends React.Component {
-
-  render() {
-    return (
-      <div className="list-books">
-        <div className="list-books-title">
-          <h1>MyReads</h1>
-        </div>
-        <div className="list-books-content">
-          <div>
-            <div className="bookshelf">
-              <h2 className="bookshelf-title">Currently Reading</h2>
-              <div className="bookshelf-books">
-                <ol className="books-grid">
-                  <Book/>
-                </ol>
-              </div>
-            </div>
-            <div className="bookshelf">
-              <h2 className="bookshelf-title">Want to Read</h2>
-              <div className="bookshelf-books">
-                <ol className="books-grid">
-                  <Book/>
-                </ol>
-              </div>
-            </div>
-            <div className="bookshelf">
-              <h2 className="bookshelf-title">Read</h2>
-              <div className="bookshelf-books">
-                <ol className="books-grid">
-                  <Book/>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="open-search">
-          <Link to="search">Add a book</Link>
-        </div>
-      </div>
-    )
-  }
-}
-```
-
-To make the `Book` component applicable for all books, let's replace any unique content with something generic.
+To start, let's add a state for the shelf in `Book` component with a default value of none (one of the options).
 
 ```
 class Book extends React.Component {
-
-    render() {
-    	return (
-        <li>
-	    <div className="book">
-	        <div className="book-top">
-	            <div className="book-cover" style={(width: 128, height: 193, backgroundImage: '')}></div>
-            	    <div className="book-shelf-changer">
-              		<select>
-                	    <option value="move" disabled>Move to...</option>
-                	    <option value="currentlyReading">Currently Reading</option>
-                	    <option value="wantToRead">Want to Read</option>
-                	    <option value="read">Read</option>
-                	    <option value="none">None</option>
-              		</select>
-	            </div>
-	        </div>
-	        <div className="book-title">Title</div>
-	        <div className="book-authors">Author</div>
-	    </div>
-        </li>
-    	)
-    }
+    state = {
+    shelf: 'none'
+  }
 }
 ```
 
-If you look in the browser, there will be one book on each shelf without images or unique content.
-
-***
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_350/v1533146907/myreader_1_lbt7ql.png)
-***
-
-## 5. Rendering Books
-
-The `ListBooks` page will render books based on our choices and the list of books will update accordingly. 
-The list of available books does not change, so it can be fetched as a prop.
-
-Let's test this bu creating a books array
-This means we need to add a state object with an array of books inside `ListBooks.js`.
+Next, let's create a `changeShelf` method to store the new state for the shelf.
 
 ```
-class BooksApp extends React.Component {
-    const books = [
-        {name: 'Book 1', author: 'Author 1', id: 1},
-        {name: 'Book 2', author: 'Author 2', id: 2},
-        {name: 'Book 3', author: 'Author 3', id: 3}
-    ]
+changeShelf = (event) => {
+    this.setState({ shelf: event.target.value })
+}
+
+render () {
+    const {shelf} = this.state
     ...
+    return (
+    ...
+        <select value={shelf} onChange={this.changeShelf}>
+    ...
+    )
 }
 ```
 
-Now we can map through the `books` array. Each book should have an unique `key` prop, and for the books it will be the book's id. The books themselves don't change their state so they can be passed as props.
+Now, let's go back to `App.js` and think, how the books should be filtered and mapped to different shelves.
 
 ```
-<ol className="books-grid">
-    {this.props.books.map(book => <Book key={book.id} book={book}/>)}
-</ol>
+<h2 className="bookshelf-title">Currently Reading</h2>
+  <div className="bookshelf-books">
+    <ol className="books-grid">
+      {books.filter((book) => (this.state.shelf === 'currentlyReading')).map((book) => (
+        <Book key={book.id} book={book} onChangeShelf={this.updateBookShelf}/>
+      ))}
+    </ol>
+  </div>
 ```
-
-To render each book, we need to go back to `Book` component and add the prop value for `book`. 
-
-```
-class Book extends React.Component {
-    render() {
-        const book = '';
-    
-    }
-}
-```
-
-let's also add the books title and author.
-
-```
-<div className="book-title">{this.props.book.name}</div>
-<div className="book-authors">{this.props.book.author}</div>
-```
-
-At this point we can see all three books on each shelf.
-
-***
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_500/v1533208140/myreads_2_weiizl.png)
-***
-
-## 6. Connecting to API
-
-To display real books, we need to fetch them form `BooksAPI` constructor. 
-
-First, let's import the API and empty the `books` array.
-
-```
-import * as BooksAPI from './BooksAPI'
-
-class ListBooks extends React.Component {
-    state = {
-        books: []
-    }
-}
-```
-
-Next, we need to use fetch the books with `getAll` function and add them to the to `books` state.
-
-```
-//lifecycle event for API requests
-componentDidMount() {
-    BooksAPI.getAll().then((books) => {
-        this.setState({ books })
-    })
-}
-```
-
-Now the books are rendering without images, titles or authors. Let's open the `Book` component and change the prop names.
-
-```
-<div className="book-title">{this.props.book.title}</div>
-<div className="book-authors">{this.props.book.authors}</div>
-```
-
-**TODO: connect image**
-
-## 7. Selecting a book shelf
-
-The books will be placed on our chosen shelf, so we have to set a state for the books that corresponds to what we have selected.
-
-Currently, when we select a value form selection option it will change, but the book stays on the same shelf.
-
-***
-![](http://res.cloudinary.com/ninaw/image/upload/v1533214590/myreads_3_mgkkvl.png)
-***
-
-We need to change this, so that the book will move to the selected shelf.
-
-Lets's start by adding a state for a shelf and a method for `setState` that will change the shelf based on our choice. The default shelf value will be `none`.
-
-```
-class Book extends React.Component {
-    state = {
-        shelf: 'none'
-    }
-    
-    changeShelf(event) {
-        this.setState({shelf: event.target.value})
-    }
-}
-```
-
-Next, lets call the `changeShelf` method by passing it into the `onChange` attribute and setting a value attribute to the `shelf` state.
-
-```
-<select onChange={this.changeShelf} value={this.state.shelf}>
-```
-
-**TODO: update the shelves on change**
-
-
 
 
 

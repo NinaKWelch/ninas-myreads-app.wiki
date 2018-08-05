@@ -316,8 +316,52 @@ Now, let's go back to `App.js` and think, how the books should be filtered and m
 
 When I do this, books get sorted on different shelves, but they don't relate to the selected shelves. instead the values seem to come from the API. We need to clear these and show books based on our selection.
 
+Before doing that, let's create a function that moves the book to the right shelf, when it's state is updated. This requires the update method from the API. 
 
+```
+updateBookShelf = (book, shelf) => {
+  BooksAPI.update(book, shelf).then(() => {
+    book.shelf = shelf
+    this.setState(state => ({
+      //books: state.books.filter(b => b.id !== book.id).concat([book])
+    }))
+  })
+}
+``` 
 
+Now we have to pass this function (method) to the `Book` component.
+
+```
+{books.filter(book => book.shelf === 'currentlyReading').map(book => (<Book key={book.id} book={book} updateBookShelf={this.updateBookShelf}/>))}
+```
+
+And in the `Book` component, we have to pass the new state as an argument to this function:
+
+```
+//set the state of the shelf to the current shelf
+changeShelf = (event) => {
+ //set the state to selected shelf
+  this.setState({ shelf: event.target.value })
+  this.props.updateBookShelf(this.props.book, event.target.value);
+}
+```
+
+Now the books are changing shelves, but the shelf option is no longer the selected one.
+
+We'll fix this by adding a lifecycle event.
+
+```
+componentDidMount() {
+  this.setState({
+    shelf: this.props.book.shelf
+  })
+}
+```
+
+## 6. Showing Search Results from BooksAPI
+
+At the moment, the books that we see are limited to the ones whose state was already on one of the shelves.
+To see more books, we need to integrate the BookAPI.search method to the search results.
 
 ***
 

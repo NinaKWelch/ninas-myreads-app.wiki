@@ -318,6 +318,10 @@ Let's go back to `App.js` and think, how the books should be filtered and mapped
 
 When I do this, books get sorted on different shelves, based on values passed form the API. 
 
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_400/v1533497114/myreads_6_c0k1fb.png)
+***
+
 We need a function that moves the book to the selected shelf, when it's state changes. This requires the update method from the API. 
 
 ```
@@ -353,7 +357,7 @@ changeShelf = (event) => {
 }
 ```
 
-Now the books are changing shelves, but the shelf option is not the current shelf. We can fix this by adding a lifecycle event.
+Now the books are changing shelves, but the shelf option shown is not the current shelf. We can fix this by adding a lifecycle event.
 
 ```
 componentDidMount() {

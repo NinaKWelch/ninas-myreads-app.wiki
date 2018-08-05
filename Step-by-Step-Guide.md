@@ -419,7 +419,16 @@ if (query && bookSearch.length) {
 }
 ```
 
-That's it!
+## 7. Image Links
+
+When I tested the search with the allowed search terms I found out the the code breaks if the book does not have a
+thumbnail image. To fix this, we have to add a conditional statement to the background image in `Book.js`.
+
+```
+backgroundImage: book.imageLinks ? `url(${book.imageLinks.thumbnail})` : ``
+```
+
+That's it (I think)!
 
 
 ***

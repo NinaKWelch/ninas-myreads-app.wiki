@@ -12,6 +12,9 @@ When we know the app structure, we can decide what components we should create. 
         - Book
             - Book Shelf Changer
 
+
+## 2. Components
+
 Based on this, we can create components and a hierarchy for how they relate to each other.
 
 * App / imports: SearchBooks & ListBooks

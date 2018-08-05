@@ -432,8 +432,13 @@ thumbnail image. To fix this, we have to add a conditional statement to the back
 backgroundImage: book.imageLinks ? `url(${book.imageLinks.thumbnail})` : ``
 ```
 
-That's it (I think)!
+There may also not be an author, so it may need a conditional statement as well.
 
+```
+<div className="book-authors">{book.authors ? book.authors.toString() : ''}</div>
+```
+
+That's it (I think)!
 
 ***
 

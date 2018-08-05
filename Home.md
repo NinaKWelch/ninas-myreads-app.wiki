@@ -1,4 +1,4 @@
-Welcome to the Ninas Myreads App Wiki!
+Welcome to the Ninas MyReads App Wiki!
 
 ## App Functionality
 
@@ -36,38 +36,14 @@ When a book is on a bookshelf, it should have the same state on both the main ap
 
 When you navigate back to the main page from the search page, you should instantly see all of the selections you made on the search page in your library.
 
-
-
-***
-![]()
-***
-
-## Project Planning
-
-The focus of this project is on writing functional React code, not on making the page beautiful. Feel free to spend some time working on your layout and CSS if you want to, but the goal for this project is correct functionality.
-
-### 1. The steps needed to build the project
-
-### 2. Draw the application
-* What do the individual screens look like?
-* How are the Components connected to each other?
-
-### 3. Write down the architecture
-
-### 4. Develop the app piece by piece
-
-### 5. Ask mentors for help at react-support@udacity.com or post your question in [Knowledge](https://knowledge.udacity.com/) 
-
 ## Submission Requirements
 
 Your project will be evaluated according to the [Rubric](https://review.udacity.com/#!/rubrics/918/view).
 
 Your submission should include all of the files necessary to install and launch your web application on a local web server. For files that include **JSX**, please refrain from using the .jsx extension (you can prefer .js). You can assume that your reviewer will have **npm** installed on their machine.
 
-### 1. Squash all bugs
-### 2. Check the rubric and make sure that your project meets all requirements
-
-***
+1. Squash all bugs
+2. Check the rubric and make sure that your project meets all requirements
 
 
 

@@ -25,9 +25,6 @@ document.getElementById('root'))
 Now that the router is in operation, we can create unique page URLs for the two pages of the app: 
 
 1. Book shelf for ordering the books based on three criteria
-- Currently Reading
-- Want to Read
-- Read
 2. Search page where you can find new books to add to your shelf
 
 To do so, open `App.js` and import `Route` and `Link` components from the router
@@ -59,7 +56,7 @@ On home page, replace `<a onClick={() => this.setState({ showSearchPage: true })
 
 Now the links are working and we have two pages with unique URLs.
 
-**TODO: if the pages will be in a separate component, the routing is different:**
+NOTE: If the pages were separate components, the routing is different:
 
 ```
 <Route exact path="/search" component={searchBooks}/>
@@ -69,7 +66,7 @@ Now the links are working and we have two pages with unique URLs.
 
 ## 3. Rendering Books with API
 
-The books on display at the moment are hard coded into the app so they are not coming from the Books API.
+The books on display at the moment are hard coded into the app so they are not coming from the API.
 
 Let's create a `Book.js` file as a component that can be applied to any book.
 
@@ -86,15 +83,18 @@ class Book extends React.Component {
 export default Book
 ```
 
-Go back to `App.js` and copy one of books within `<li></li>` tags and paste it into `Book` component. Once you've done this, you can remove all books form `App.js` and import the `Book` component. You can also uncomment the BooksAPI import.
+Go back to `App.js` and copy one of book links (within `<li></li>` tags) and paste it into the `Book` component. Once this is done, you can remove all book links form `App.js` and import the `Book` component there. 
+
+You can also uncomment the BooksAPI import.
 
 ```
 import * as BooksAPI from './BooksAPI'
-...
 import Book from './Book'
 ```
 
-To import the books from API we need to add a state for the books and use lifecycle event to fetch the books from API.
+We need access to all the books in the API and we can do this by using `componentDidMount()` lifecycle event that fetches the books for us. From there, we can filter books based on the criteria we have chosen.
+
+I have included the books array in the `state` method but I suspect it could be a property instead.
 
 ```
 class BooksApp extends React.Component {
@@ -115,8 +115,7 @@ class BooksApp extends React.Component {
 }
 ```
 
-
-Now we can map the books array into each unordered list (including the search page). Each book needs a key that is unique and in this case it is the books id property.
+Now we can map (loop through) the books array and pass the information to the `Book` component. Each list item requires an unique key and in this case it is the books id property.
 
 ```
 <ol className="books-grid">
@@ -124,7 +123,11 @@ Now we can map the books array into each unordered list (including the search pa
 </ol>
 ```
 
-Let's go back to the `Book` component and remove all unique content and replace it with the book property.
+Let's go back to the `Book` component and remove all unique content and replace it with information from the API.
+
+The book object keys form API are: title, authors, publishedDate, description, industryIdentifiers, readingModes, pageCount, printType, maturityRating, allowAnonLogging, contentVersion, panelizationSummary, imageLinks, language, previewLink, infoLink, canonicalVolumeLink, id and shelf. 
+
+We will use the title, authors and imageLinks thumbnail.
 
 ```
 render() {
@@ -132,7 +135,7 @@ render() {
   const style = {
       width: 128,
       height: 193,
-      backgroundImage: 'url(${book.imageLinks.thumbnail})'
+      backgroundImage: `url(${book.imageLinks.thumbnail})`
   }
 
   return (
@@ -158,7 +161,7 @@ render() {
 }
 ``` 
 
-Now all the books are rendering on all shelves and as well as the search page (no images though!?).
+Now some books are added to the shelves from the API, based on some preset values.
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_400/v1533247689/myreads_4_mmlde7.png)
@@ -166,10 +169,7 @@ Now all the books are rendering on all shelves and as well as the search page (n
 
 ## 4. Search Input
 
-
-The search method signature is `search(query)`. The `query` (the search term) is a string and it will have different states depending on what we type.
-
-Let's add `query` to `state`.
+The `BooksAPI` states, that the search method signature is `search(query)`. The `query` (the search term) is a string and it will change states depending on what we type. Let's add `query` to `state`.
 
 ```
 state = {
@@ -183,7 +183,7 @@ render() {
 }
 ```
 
-Currently the input only has a type and placeholder property. Let's add a value property that points to the current `query` and an `onChange` function that will handle the changed state.
+Currently, the `input` tag has two properties: `type` and `placeholder`. Let's add a `value` property that points to the current `query` and an `onChange` function that will handle the changed state.
 
 ```
 <input 
@@ -194,11 +194,11 @@ Currently the input only has a type and placeholder property. Let's add a value 
 />
 ```
 
-Now, we need to create the the method that updates the query. (The `trim` is for no-trailing-spaces.)
+Now, we need to create a function that updates the query. 
 
 ```
 updateQuery = (query) => {
-    this.setState({ query: query.trim() })
+    this.setState({ query: query })
 }
 ```
 
@@ -219,16 +219,14 @@ The logic here is the following:
 
 There are some helpers we can install to handle the search filtering. Go to the root document folder in command line terminal and run `npm install --save escape-string-regexp sort-by`
 
-Once they are installed, import them to the `App.js`.
+Once `escape-string-regexp` and `sort-by` are installed, import them to the `App.js`.
 
 ```
 import escapeRegExp from 'escape-string-regexp'
 import sortBy from 'sort-by'
 ```
 
-At the moment, we're mapping all the books, but we really want to filter them based on the search term.
-
-We'll start by adding a new variable for search results inside the render method.
+We should only show books that match the search term. To do this, lets add a new variable for search results inside the `render` method.
 
 ```
 render() {
@@ -237,7 +235,7 @@ render() {
 }
 ```
 
-Then we use regular expressions to filter books based on what is typed in. (The BooksAPI.search method allows search by title or author.)
+And then use **regular expressions** to filter books based on what is typed in. (The BooksAPI.search method allows search by title or author.)
 
 ```
 if (query) {
@@ -254,7 +252,7 @@ bookSearchResults.sort(sortBy('title'))
 
 ```
 
-Last thing we need to do to make all this work, is to map the books by search results.
+Now we can create a new array from the search results (instead of the books).
 
 ```
 <div className="search-books-results">
@@ -264,7 +262,7 @@ Last thing we need to do to make all this work, is to map the books by search re
 </div>
 ```
 
-Now we can type something in the search field and find books by title or author.
+If you type something in the search field, it will match books by title or author, but the book selection is very limited.
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_400/v1533251152/myreads_5_cagooc.png)
@@ -272,9 +270,9 @@ Now we can type something in the search field and find books by title or author.
 
 ## 5. Sorting Books on Shelves
 
-Each book has a select options, so we can deside which shelf we want to place the book (if any).
+Each book has select options for the shelves: Currently Reading, Want To Read, Read and None. When we select one of the options, the book should move to the selected shelf (or be removed).
 
-To start, let's add a state for the shelf in `Book` component with a default value of none (one of the options).
+To start, let's add a `shelf` state of `none` to the `Book` component.
 
 ```
 class Book extends React.Component {
@@ -302,7 +300,11 @@ render () {
 }
 ```
 
-Now, let's go back to `App.js` and think, how the books should be filtered and mapped to different shelves.
+This stores the value, but the book is not moved based on our selection.
+
+***
+
+Let's go back to `App.js` and think, how the books should be filtered and mapped to different shelves. We can use the `book.shelf` key value of the `book` object to filter books to each shelf.
 
 ```
 <h2 className="bookshelf-title">Currently Reading</h2>
@@ -314,16 +316,18 @@ Now, let's go back to `App.js` and think, how the books should be filtered and m
 </div>
 ```
 
-When I do this, books get sorted on different shelves, but they don't relate to the selected shelves. instead the values seem to come from the API. We need to clear these and show books based on our selection.
+When I do this, books get sorted on different shelves, based on values passed form the API. 
 
-Before doing that, let's create a function that moves the book to the right shelf, when it's state is updated. This requires the update method from the API. 
+We need a function that moves the book to the selected shelf, when it's state changes. This requires the update method from the API. 
 
 ```
+//udate shelf to current shelf in the API 
+//set the state of the book to current shelf
 updateBookShelf = (book, shelf) => {
   BooksAPI.update(book, shelf).then(() => {
     book.shelf = shelf
     this.setState(state => ({
-      //books: state.books.filter(b => b.id !== book.id).concat([book])
+      books: state.books.filter(b => b.id !== book.id).concat([book])
     }))
   })
 }
@@ -334,21 +338,22 @@ Now we have to pass this function (method) to the `Book` component.
 ```
 {books.filter(book => book.shelf === 'currentlyReading').map(book => (<Book key={book.id} book={book} updateBookShelf={this.updateBookShelf}/>))}
 ```
+***
 
-And in the `Book` component, we have to pass the new state as an argument to this function:
+Back in the `Book` component, we have to pass the current state as an argument to `updateBookShelf` function:
 
 ```
 //set the state of the shelf to the current shelf
 changeShelf = (event) => {
  //set the state to selected shelf
   this.setState({ shelf: event.target.value })
+
+  //pass the new state as an argument to updateBookShelf function
   this.props.updateBookShelf(this.props.book, event.target.value);
 }
 ```
 
-Now the books are changing shelves, but the shelf option is no longer the selected one.
-
-We'll fix this by adding a lifecycle event.
+Now the books are changing shelves, but the shelf option is not the current shelf. We can fix this by adding a lifecycle event.
 
 ```
 componentDidMount() {
@@ -360,8 +365,62 @@ componentDidMount() {
 
 ## 6. Showing Search Results from BooksAPI
 
-At the moment, the books that we see are limited to the ones whose state was already on one of the shelves.
-To see more books, we need to integrate the BookAPI.search method to the search results.
+At the moment, the books that we see are limited to the existing selection.
+To see more books, we need to integrate the BookAPI.search method to search results.
+
+Let's create an array for searched books.
+
+```
+class BooksApp extends React.Component {
+  state = {
+    books: [],
+    query: '',
+    bookSearch: []
+  }
+  ...
+  render() {
+    const { books, query, bookSearch } = this.state
+    ...
+  }
+}
+```
+
+Next, let's include the search API to the `updateQuery` method and assign the books to the new array. 
+
+```
+updateQuery = (query) => {
+  this.setState({
+    query: query
+  })
+
+  //show matching books form API
+  //if search field has input
+  if (query) {
+    BooksAPI.search(query).then((books) => {
+      this.setState(state => ({
+        bookSearch: books
+      }))
+    })
+  }
+}
+```
+
+Now that the array for books has changed, we need to make some changes to the earlier code.
+
+```
+//show search results by book title or authors
+//only when search has input and there is at least one match
+//show no results when there is no input or matches
+if (query && bookSearch.length) {
+  const match = new RegExp(escapeRegExp(query), 'i')
+  bookSearchResults = bookSearch.filter((book) => match.test(book.title, book.authors))
+} else {
+   bookSearchResults = []
+}
+```
+
+That's it!
+
 
 ***
 
@@ -373,3 +432,4 @@ To see more books, we need to integrate the BookAPI.search method to the search 
 * [DOM Elements](https://reactjs.org/docs/dom-elements.html#all-supported-html-attributes)
 * [A Simple React Router v4 Tutorial](https://medium.com/@pshrmn/a-simple-react-router-v4-tutorial-7f23ff27adf)
 * [React Images](https://blog.hellojs.org/importing-images-in-react-c76f0dfcb552)
+* [Google Books API](https://developers.google.com/books/)

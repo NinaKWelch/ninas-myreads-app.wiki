@@ -45,3 +45,4 @@ ReactDOM.render(
 - [styled-theming](https://www.npmjs.com/package/styled-theming)
 - [babel-plugin-macros](https://github.com/kentcdodds/babel-plugin-macros)
 - [How to use Themes in styled-components](https://dev.to/aromanarguello/how-to-use-themes-in-styled-components-49h)
+- [How to Redesign Unsplash Using Styled Components](https://www.sitepoint.com/using-styled-components/)

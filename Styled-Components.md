@@ -42,5 +42,6 @@ ReactDOM.render(
 
 - [Theming in React with Styled Components](https://medium.com/@rossbulat/creating-themes-in-react-with-styled-components-6fce744b4e54)
 - [Styled Components Theming](https://www.styled-components.com/docs/advanced#theming)
-- [styled-theming](https://github.com/styled-components/styled-theming)
+- [styled-theming](https://www.npmjs.com/package/styled-theming)
 - [babel-plugin-macros](https://github.com/kentcdodds/babel-plugin-macros)
+- [How to use Themes in styled-components](https://dev.to/aromanarguello/how-to-use-themes-in-styled-components-49h)

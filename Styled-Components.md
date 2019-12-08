@@ -42,3 +42,4 @@ ReactDOM.render(
 
 - [Theming in React with Styled Components](https://medium.com/@rossbulat/creating-themes-in-react-with-styled-components-6fce744b4e54)
 - [Styled Components Theming](https://www.styled-components.com/docs/advanced#theming)
+- [styled-theming](https://github.com/styled-components/styled-theming)

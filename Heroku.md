@@ -29,7 +29,7 @@ git push heroku $BRANCH_NAME:master
 
 4. Run `heroku open` to view the app online
 
-##Links
+## Links
 
 - [Heroku Buildpack for create-react-app](https://github.com/mars/create-react-app-buildpack)
 - [Heroku Buildpacks](https://devcenter.heroku.com/articles/buildpacks)

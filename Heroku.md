@@ -29,6 +29,8 @@ git push heroku $BRANCH_NAME:master
 
 4. Run `heroku open` to view the app online
 
+Currently the Heroku router only supports HTTP/1.0 and HTTP/1.1 clients. SPDY and HTTP/2 are not supported at this point. This comes up as an error "Does not use HTTP/2 for all of its resources" in Lighthouse Audit Best Practices. More about HTTP/2 [here](https://developers.google.com/web/tools/lighthouse/audits/http2?utm_source=lighthouse&utm_medium=devtools).
+
 ## Links
 
 - [Heroku Buildpack for create-react-app](https://github.com/mars/create-react-app-buildpack)
